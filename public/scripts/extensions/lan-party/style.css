@@ -1,0 +1,125 @@
+#lan-party-panel {
+    position: fixed;
+    right: 12px;
+    bottom: 74px;
+    z-index: 3000;
+    width: min(360px, calc(100vw - 24px));
+    padding: 10px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 8px;
+    background: var(--SmartThemeBlurTintColor);
+    color: var(--SmartThemeBodyColor);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
+    backdrop-filter: blur(12px);
+    font-size: 13px;
+}
+
+#lan-party-panel.lan-party-collapsed .lan-party-body {
+    display: none;
+}
+
+#lan-party-panel.lan-party-collapsed {
+    width: auto;
+}
+
+#lan-party-panel.lan-party-collapsed .lan-party-header {
+    margin-bottom: 0;
+}
+
+#lan-party-panel .lan-party-header,
+#lan-party-panel .lan-party-row,
+#lan-party-panel .lan-party-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+#lan-party-panel .lan-party-header {
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+#lan-party-panel .lan-party-title {
+    font-weight: 700;
+}
+
+#lan-party-panel .lan-party-row {
+    margin: 6px 0;
+}
+
+#lan-party-panel input {
+    min-width: 0;
+    flex: 1;
+}
+
+#lan-party-panel label {
+    flex: 0 0 auto;
+    min-width: 32px;
+    opacity: 0.85;
+}
+
+#lan-party-max {
+    max-width: 96px;
+}
+
+#lan-party-panel .menu_button {
+    min-width: 34px;
+    min-height: 28px;
+    padding: 4px 8px;
+}
+
+#lan-party-panel .lan-party-actions {
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+#lan-party-panel .lan-party-status {
+    min-height: 18px;
+    margin-top: 8px;
+    opacity: 0.9;
+}
+
+#lan-party-panel .lan-party-members {
+    margin-top: 6px;
+    opacity: 0.85;
+}
+
+#lan-party-panel .lan-party-code {
+    font-family: var(--monoFontFamily, monospace);
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+#lan-party-panel .lan-party-muted {
+    opacity: 0.7;
+}
+
+@media (max-width: 700px) {
+    #lan-party-panel {
+        top: calc(env(safe-area-inset-top, 0px) + 54px);
+        right: 8px;
+        bottom: auto;
+        left: 8px;
+        width: auto;
+        max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 72px);
+        overflow: auto;
+    }
+
+    #lan-party-panel.lan-party-collapsed {
+        left: auto;
+        max-width: calc(100vw - 16px);
+    }
+
+    #lan-party-panel.lan-party-collapsed .lan-party-title {
+        display: none;
+    }
+
+    #lan-party-panel .lan-party-row,
+    #lan-party-panel .lan-party-actions {
+        align-items: stretch;
+    }
+
+    #lan-party-panel .lan-party-actions .menu_button {
+        flex: 1 1 calc(50% - 8px);
+    }
+}
