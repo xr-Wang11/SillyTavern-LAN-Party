@@ -1,8 +1,66 @@
 # SillyTavern LAN Party
 
+语言切换：[English](README.md) | 简体中文
+
 SillyTavern LAN Party 是一个本地局域网/虚拟局域网多人共游插件。它可以让多名玩家通过浏览器加入同一个主机 SillyTavern 聊天会话。
 
 只有主机需要运行 SillyTavern 并连接 AI API。其他玩家只需要打开主机提供的网址，用房间码加入即可。
+
+## 和 STMP 的区别
+
+[STMP / SillyTavern MultiPlayer](https://github.com/RossAscends/STMP) 是一个面向多人聊天的独立前端/项目。
+
+SillyTavern LAN Party 的定位不同：
+
+- 它直接运行在现有 SillyTavern 安装里。
+- 它保留原本的 SillyTavern 聊天界面、角色卡、预设、世界书和生成流程。
+- 它采用主机/客户端房间模式，由主机统一触发 AI 生成。
+- 客户端不需要 API key，也不需要安装或启动 SillyTavern。
+- 它更适合局域网/VPN 共游、跑团、多人共享一个主机会话。
+
+简单说：STMP 更像独立多人前端；SillyTavern LAN Party 是轻量本地插件，用来共享一个普通 SillyTavern 主机会话。
+
+## 安装方法
+
+把本仓库内容复制到 SillyTavern 根目录，并保持目录结构：
+
+```text
+SillyTavern/
+  plugins/
+    lan-party/
+      index.js
+      package.json
+  public/
+    scripts/
+      extensions/
+        lan-party/
+          index.js
+          manifest.json
+          style.css
+```
+
+然后修改 `config.yaml`：
+
+```yaml
+enableServerPlugins: true
+```
+
+如果其他设备需要通过局域网/VPN 访问主机，还需要启用：
+
+```yaml
+listen: true
+```
+
+非本机设备还需要把 IP 或局域网/VPN 网段加入 `whitelist`，然后重启 SillyTavern：
+
+```yaml
+whitelist:
+  - ::1
+  - 127.0.0.1
+  - 192.168.1.0/24
+```
+
+重启后打开 SillyTavern 页面，看到 `LAN` 按钮即表示插件已加载。
 
 ## 使用前要求
 
@@ -51,8 +109,8 @@ listen: true
 - 玩家消息会自动带上姓名前缀，例如：
 
 ```text
-[厚礼] 我检查玩具箱。
-[王神] 我用摄像机拍镜子。
+[A]i want to eat something
+[B]i want to listen to music
 ```
 
 - 同步本身不消耗 AI token。
@@ -86,7 +144,6 @@ listen: true
 whitelist:
   - ::1
   - 127.0.0.1
-  - 172.18.54.205
 ```
 
 ### 客户端打不开主机页面

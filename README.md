@@ -1,8 +1,66 @@
 # SillyTavern LAN Party
 
+Read this in [简体中文](README.zh-CN.md).
+
 SillyTavern LAN Party is a local co-op plugin for sharing one host SillyTavern chat session with multiple players on the same LAN or VPN.
 
 Only the host runs SillyTavern and connects to the AI API. Other players open the host's SillyTavern URL in a browser, join with a room code, and send player messages through the shared room.
+
+## Difference from STMP
+
+[STMP / SillyTavern MultiPlayer](https://github.com/RossAscends/STMP) is a separate multiplayer chat interface built around multiplayer use.
+
+SillyTavern LAN Party is different:
+
+- It runs inside an existing SillyTavern installation.
+- It keeps the original SillyTavern chat UI, character cards, presets, world info, and generation flow.
+- It uses a host/client room model where one host controls AI generation.
+- Clients do not need API keys or separate SillyTavern instances.
+- It is intended for LAN/VPN co-op sessions, tabletop-style play, and shared roleplay on one host session.
+
+In short: STMP is a standalone multiplayer-oriented frontend; SillyTavern LAN Party is a lightweight local plugin for sharing one normal SillyTavern host session.
+
+## Installation
+
+Copy the repository contents into the root of your SillyTavern installation while preserving the folder structure:
+
+```text
+SillyTavern/
+  plugins/
+    lan-party/
+      index.js
+      package.json
+  public/
+    scripts/
+      extensions/
+        lan-party/
+          index.js
+          manifest.json
+          style.css
+```
+
+Then edit `config.yaml`:
+
+```yaml
+enableServerPlugins: true
+```
+
+If other devices need to connect over LAN/VPN, also enable:
+
+```yaml
+listen: true
+```
+
+For remote devices, add their IP addresses or LAN/VPN CIDR range to `whitelist`, then restart SillyTavern:
+
+```yaml
+whitelist:
+  - ::1
+  - 127.0.0.1
+  - 192.168.1.0/24
+```
+
+After restarting SillyTavern, open the page and look for the `LAN` button.
 
 ## Requirements
 
@@ -38,7 +96,12 @@ Only the host runs SillyTavern and connects to the AI API. Other players open th
 
 - Normal send sends player messages only while inside a LAN Party room.
 - AI generation is intentionally host-controlled to prevent duplicate API calls and conflicting context.
-- Player messages are prefixed with the player name, for example `[Alice] I inspect the toy box.`
+- Player messages are prefixed with the player name, for example:
+
+```text
+[A]i want to eat something
+[B]i want to listen to music
+```
 - Sync traffic uses the LAN/VPN connection and does not consume AI tokens.
 - AI tokens are only consumed when the host clicks `Generate AI`.
 - Room state is stored in host memory. Restarting SillyTavern clears existing rooms.
